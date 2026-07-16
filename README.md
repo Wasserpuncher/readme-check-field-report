@@ -1,8 +1,10 @@
 # A README-runner meets a shelf of READMEs it did not write
 
 **Field report. Question first, sandbox second, numbers third, limits fourth, and a
-conclusion that stops where the evidence stops. No individual repository is named:
-this is a census, not a pillory.**
+conclusion that stops where the evidence stops. The whole corpus is the author's own
+work; the tally is anonymized to keep it a census of the class rather than a
+scoreboard, and the one genuine defect is named, with evidence, in the author's own
+repo — self-disclosure, not a pillory.**
 
 [readme-check](https://github.com/Wasserpuncher/readme-check) does one thing: it
 finds the console blocks in a README, **runs the commands**, and checks that what
