@@ -1,0 +1,10 @@
+# Fetched corpus source — reproducible via scripts/fetch_corpus.sh from the
+# pinned SHAs in corpus/repos.txt. Not vendored.
+corpus/checkout/
+
+# Ephemeral isolation-proof canary (regenerated each run).
+proof/HOST_ONLY_SECRET.txt
+
+# Python noise
+__pycache__/
+*.pyc

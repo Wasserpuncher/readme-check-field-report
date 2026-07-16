@@ -1,0 +1,32 @@
+{
+  "note": "The three console promises that did not reproduce in the clean-room jail, each classified with evidence. 'genuine' = a reader following the README's own instructions on a clean machine would ALSO see the wrong output. 'sandbox-artifact' = the failure is caused by the jail being deliberately stricter than a normal reader's machine (no network by policy; a minimal image), not by the documentation.",
+  "cases": [
+    {
+      "repo": "rejit",
+      "readme_line": 65,
+      "command": "python -m pytest -q",
+      "promised": "42 passed, 30013 subtests passed in ...",
+      "observed": "42 passed in 10.11s",
+      "classification": "genuine",
+      "evidence": "The tests use stdlib unittest self.subTest() (tests/test_differential.py, test_redos.py, test_parser.py). Plain pytest reports those as one line, '42 passed'; the extra '30013 subtests passed' is printed ONLY by the third-party pytest-subtests plugin. rejit's pyproject.toml declares dependencies = [] and no test extras, and the README's own reproduction block is `git clone ... && python -m pytest -q` with no install step. A reader who does exactly that on a clean machine sees '42 passed', not the promised line. The 30013 subtests DO pass; the count line is simply not emitted without an undeclared dependency. This is a documentation/reality gap the project could fix by declaring the plugin or dropping the count."
+    },
+    {
+      "repo": "deflate-from-scratch",
+      "readme_line": 135,
+      "command": "python -m pytest -q",
+      "promised": "492 passed",
+      "observed": "pytest collection ERROR (TypeError in an ids=lambda over an empty parametrize list)",
+      "classification": "sandbox-artifact",
+      "evidence": "tests/test_corpus.py builds its parametrized corpus by walking /usr/share/man for *.gz man pages. The python:3.12-slim image ships no man pages, so the corpus is empty. The test carries a pytest.mark.skipif(not CORPUS) guard, but under pytest 8.3.4 an empty parametrize list combined with an ids callable raises during collection before the skip can apply. On a normal desktop Linux (man pages present) the suite runs and the README's '492 passed' is honest. The failure is caused by the minimal image, not by the documentation, so it is not counted as a broken promise; it is reported as not measured."
+    },
+    {
+      "repo": "nanoclone",
+      "readme_line": 82,
+      "command": "python -m nanoclone ls-remote https://github.com/octocat/Hello-World",
+      "promised": "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d\\tHEAD\\t-> refs/heads/master (and the master ref)",
+      "observed": "nanoclone: cannot reach .../info/refs...: [Errno -3] Temporary failure in name resolution",
+      "classification": "sandbox-artifact",
+      "evidence": "The command fetches a live remote's refs over HTTPS. The jail runs with --network=none by policy, so DNS fails. The promised SHA is in fact the real HEAD of octocat/Hello-World, so the README is honest; the sandbox deliberately withheld the network the command needs. Sidebar: unlike the sibling clone blocks, the author did not mark this network block with a readme-check skip directive -- a checker-hygiene slip, not an output lie. Reported as not measured (network withheld)."
+    }
+  ]
+}

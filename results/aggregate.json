@@ -1,0 +1,110 @@
+{
+  "totals": {
+    "checked": 29,
+    "kept": 26,
+    "broken": 3,
+    "skipped": 68,
+    "broken_rate_pct": 10.34
+  },
+  "repos": [
+    {
+      "repo": "btreedb",
+      "measured": true,
+      "checked": 4,
+      "kept": 4,
+      "broken": 0,
+      "skipped": 4,
+      "exit_code": 0
+    },
+    {
+      "repo": "cdcl-sat",
+      "measured": true,
+      "checked": 3,
+      "kept": 3,
+      "broken": 0,
+      "skipped": 7,
+      "exit_code": 0
+    },
+    {
+      "repo": "deflate-from-scratch",
+      "measured": true,
+      "checked": 3,
+      "kept": 2,
+      "broken": 1,
+      "skipped": 8,
+      "exit_code": 1
+    },
+    {
+      "repo": "minilink",
+      "measured": true,
+      "checked": 5,
+      "kept": 5,
+      "broken": 0,
+      "skipped": 5,
+      "exit_code": 0
+    },
+    {
+      "repo": "nanoclone",
+      "measured": true,
+      "checked": 1,
+      "kept": 0,
+      "broken": 1,
+      "skipped": 8,
+      "exit_code": 1
+    },
+    {
+      "repo": "pdb-from-scratch",
+      "measured": true,
+      "checked": 3,
+      "kept": 3,
+      "broken": 0,
+      "skipped": 7,
+      "exit_code": 0
+    },
+    {
+      "repo": "recursive-dns",
+      "measured": true,
+      "checked": 1,
+      "kept": 1,
+      "broken": 0,
+      "skipped": 7,
+      "exit_code": 0
+    },
+    {
+      "repo": "rejit",
+      "measured": true,
+      "checked": 4,
+      "kept": 3,
+      "broken": 1,
+      "skipped": 3,
+      "exit_code": 1
+    },
+    {
+      "repo": "tcp-userspace",
+      "measured": true,
+      "checked": 1,
+      "kept": 1,
+      "broken": 0,
+      "skipped": 8,
+      "exit_code": 0
+    },
+    {
+      "repo": "tinyjit",
+      "measured": true,
+      "checked": 2,
+      "kept": 2,
+      "broken": 0,
+      "skipped": 5,
+      "exit_code": 0
+    },
+    {
+      "repo": "x86-disasm",
+      "measured": true,
+      "checked": 2,
+      "kept": 2,
+      "broken": 0,
+      "skipped": 6,
+      "exit_code": 0
+    }
+  ]
+}

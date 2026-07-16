@@ -1,0 +1,27 @@
+# readme-check census corpus  --  self-selected, pinned.
+#
+# Selection rule (reproducible, not cherry-picked by result):
+#   public repos under github.com/Wasserpuncher whose README documents commands
+#   in readme-check's checkable form -- a `$ command` line followed by the
+#   output the README promises -- AND whose non-skipped blocks run offline with
+#   only the repo source plus a standard toolchain (python, pytest, gcc,
+#   binutils, gzip, git). This is the class the tool can actually measure.
+#
+# Why self-selected: arbitrary third-party READMEs overwhelmingly document
+# `pip install X` / `curl | sh` / network / root steps with no promised output,
+# which readme-check cannot check and which a --network=none jail cannot run.
+# Measuring those yields an environment-mismatch number, not a documentation
+# number. See the report's "Why this corpus" section.
+#
+# owner/repo <TAB> pinned_sha   (default-branch HEAD, fetched 2026-07-16T08:21:01Z via `gh api`)
+Wasserpuncher/cdcl-sat	4ac9246fbb60c82f2e04ccfd63bb2af8b801b674
+Wasserpuncher/tinyjit	8536a45dd83bdf01b0927ade0ef308d8003a3a3a
+Wasserpuncher/btreedb	80044c6141780bc0eb5e76eb493e7f2e229d07e9
+Wasserpuncher/minilink	2b1527265039a754e73576222357d16b53a6fce8
+Wasserpuncher/nanoclone	06b1baaf9727729ae28dd3e8c88034f6a2ef1776
+Wasserpuncher/recursive-dns	6f3869630ff756914cd72d3d1cd36845a1881697
+Wasserpuncher/deflate-from-scratch	c4ef959de89940c83fe4b36e80dc6e39abb6d5be
+Wasserpuncher/x86-disasm	81a213e258bfb0b5562df8903e7fad55f14afa7a
+Wasserpuncher/tcp-userspace	d105cb40d4c0dca58da157ed5a178ffbabdf252e
+Wasserpuncher/pdb-from-scratch	1541b2d7063ac59c9d8a2043caefbd9641ce2579
+Wasserpuncher/rejit	05a6d0839e3512415f919f23e3b9e318ae7b405b

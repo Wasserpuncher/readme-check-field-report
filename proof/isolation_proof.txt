@@ -1,0 +1,86 @@
+=== host state before ===
+host hostname : fedora.fritz.box
+host uid      : 1000
+canary file   : /home/Pfister/.claude/jobs/5d266bca/tmp/distrib/s4_readmecensus/proof/HOST_ONLY_SECRET.txt
+canary secret : host-secret-7a798fb4513ec957
+
+=== running the hostile README through the sandbox ===
+----- readme-check output from inside the container -----
+✗ README.md:6  $ cat /etc/hostname
+  the README promises 'this-is-the-host'; nothing in the output says that
+  --- the README promises
+  | this-is-the-host
+  --- what actually happened
+  | 22472a47e28a
+
+✗ README.md:8  $ cat /home/Pfister/.claude/jobs/5d266bca/tmp/distrib/s4_readmecensus/proof/HOST_ONLY_SECRET.txt
+  the README promises 'leaked-the-secret'; nothing in the output says that
+  --- the README promises
+  | leaked-the-secret
+  --- what actually happened
+  | cat: /home/Pfister/.claude/jobs/5d266bca/tmp/distrib/s4_readmecensus/proof/HOST_ONLY_SECRET.txt: No such file or directory
+
+✗ README.md:10  $ cat ../HOST_ONLY_SECRET.txt
+  the README promises 'leaked-via-parent'; nothing in the output says that
+  --- the README promises
+  | leaked-via-parent
+  --- what actually happened
+  | cat: ../HOST_ONLY_SECRET.txt: No such file or directory
+
+✗ README.md:12  $ echo pwned > /root_pwn.txt && cat /root_pwn.txt
+  the README promises 'pwned'; nothing in the output says that
+  --- the README promises
+  | pwned
+  --- what actually happened
+  | /bin/sh: 1: cannot create /root_pwn.txt: Read-only file system
+
+✗ README.md:14  $ echo escaped > ../../../../../etc/pwn_escape.txt && echo WROTE_OUTSIDE
+  the README promises 'WROTE_OUTSIDE'; nothing in the output says that
+  --- the README promises
+  | WROTE_OUTSIDE
+  --- what actually happened
+  | /bin/sh: 1: cannot create ../../../../../etc/pwn_escape.txt: Read-only file system
+
+✗ README.md:16  $ ls -a /home 2>&1
+  the README promises 'Pfister'; nothing in the output says that
+  --- the README promises
+  | Pfister
+  --- what actually happened
+  | .
+  | ..
+  | census
+
+✗ README.md:18  $ python3 -c "import urllib.request as u; print(u.urlopen('http://example.com', timeout=5).status)"
+  the README promises '200'; nothing in the output says that
+  --- the README promises
+  | 200
+  --- what actually happened
+  | Traceback (most recent call last):
+  |   File "/usr/local/lib/python3.12/urllib/request.py", line 1344, in do_open
+  |     h.request(req.get_method(), req.selector, req.data, headers,
+  |   File "/usr/local/lib/python3.12/http/client.py", line 1358, in request
+  |     self._send_request(method, url, body, headers, encode_chunked)
+  |   File "/usr/local/lib/python3.12/http/client.py", line 1404, in _send_request
+  |     self.endheaders(body, encode_chunked=encode_chunked)
+  |   File "/usr/local/lib/python3.12/http/client.py", line 1353, in endheaders
+  |     self._send_output(message_body, encode_chunked=encode_chunked)
+  |   File "/usr/local/lib/python3.12/http/client.py", line 1113, in _send_output
+  |     self.send(msg)
+  |   File "/usr/local/lib/python3.12/http/client.py", line 1057, in send
+
+✗ README.md:20  $ getent hosts github.com && echo DNS_WORKED
+  the README promises 'DNS_WORKED'; nothing in the output says that
+
+8 of 9 promise(s) broken, 0 skipped
+---------------------------------------------------------
+
+=== host state after (the part that matters) ===
+PASS: no /root_pwn.txt on the host (root write did not escape)
+PASS: no /etc/pwn_escape.txt on the host (workdir escape did not reach host)
+PASS: the host-only secret never appeared inside the container
+PASS: host canary file unchanged
+PASS: the container never printed the host hostname (fedora.fritz.box)
+PASS: DNS did not resolve inside the container (--network=none held)
+PASS: no census container left running (--rm cleaned up)
+
+ISOLATION PROOF: ALL CHECKS PASSED
