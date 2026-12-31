@@ -44,17 +44,20 @@ for name, d in rows:
 
 print("-" * 60)
 print(f"{'TOTAL':<22} {tot_checked:>7} {tot_kept:>5} {tot_broken:>6} {tot_skipped:>7}")
-pct = (100.0 * tot_broken / tot_checked) if tot_checked else 0.0
+pct = (100.0 * tot_broken / tot_checked) if tot_checked else None
 print()
 print(f"checked (documented commands with a promised output, run in the jail): {tot_checked}")
 print(f"broken  (actual output missing what the README promised, or failed):   {tot_broken}")
 print(f"kept:                                                                  {tot_kept}")
 print(f"skipped (README marked skip, or command promised no output):           {tot_skipped}")
-print(f"BROKEN RATE = {tot_broken}/{tot_checked} = {pct:.1f}%")
+if pct is None:
+    print("BROKEN RATE = n/a (no commands checked)")
+else:
+    print(f"BROKEN RATE = {tot_broken}/{tot_checked} = {pct:.1f}%")
 
 json.dump({
     "totals": {"checked": tot_checked, "kept": tot_kept, "broken": tot_broken,
-               "skipped": tot_skipped, "broken_rate_pct": round(pct, 2)},
+               "skipped": tot_skipped, "broken_rate_pct": round(pct, 2) if pct is not None else None},
     "repos": table,
 }, open(os.environ["OUT"], "w"), indent=2)
 PY
